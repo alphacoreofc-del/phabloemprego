@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpha Core Desenvolvimento | O Futuro é Aqui</title>
+    <meta name="description" content="Plataforma tecnológica de vagas de emprego para Santa Catarina. O futuro da sua carreira profissional começa aqui.">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Alpha Core Desenvolvimento">
+    <meta property="og:description" content="Plataforma futurista de empregos em Santa Catarina.">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon (SVG) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animate On Scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #000000;
+            --dark-gray: #111111;
+            --neon-green: #39FF14;
+            --text-color: #FFFFFF;
+            --glass-bg: rgba(17, 17, 17, 0.75);
+            --glass-border: rgba(57, 255, 20, 0.3);
+            --font-title: 'Orbitron', sans-serif;
+            --font-text: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-text);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Partículas de Fundo */
+        #particles-js {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: radial-gradient(circle, #0a1f0a 0%, #000000 80%);
+        }
+
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+        }
+
+        /* Botões Neon */
+        .btn-neon {
+            background: transparent;
+            color: var(--neon-green);
+            border: 1px solid var(--neon-green);
+            padding: 12px 25px;
+            font-family: var(--font-title);
+            font-size: 1rem;
+            text-transform: uppercase;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 5px var(--neon-green) inset;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-neon:hover {
+            background: var(--neon-green);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px var(--neon-green), 0 0 40px var(--neon-green);
+        }
+
+        /* --- TELA DE INTRODUÇÃO --- */
+        #intro-screen {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo-text {
+            font-family: var(--font-title);
+            font-size: 3rem;
+            font-weight: 900;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-color);
+            text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green);
+            margin-bottom: 10px;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        /* Efeito de digitação */
+        .typewriter {
+            font-family: var(--font-text);
+            font-size: 1.5rem;
+            color: var(--neon-green);
+            border-right: 2px solid var(--neon-green);
+            white-space: nowrap;
+            overflow: hidden;
+            margin: 0 auto;
+            animation: typing 3s steps(20, end), blink-caret .75s step-end infinite;
+        }
+
+        .progress-container {
+            width: 300px;
+            height: 5px;
+            background: var(--dark-gray);
+            border-radius: 5px;
+            margin-top: 40px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0;
+            background: var(--neon-green);
+            box-shadow: 0 0 10px var(--neon-green);
+            animation: loadProgress 4s ease forwards;
+        }
+
+        #btn-iniciar {
+            margin-top: 30px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease;
+        }
+
+        /* --- TELA DO QUESTIONÁRIO --- */
+        #questionnaire-screen {
+            display: none;
+            min-height: 100vh;
+            padding: 40px 20px;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .form-container {
+            max-width: 700px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .form-container h2 {
+            font-family: var(--font-title);
+            color: var(--neon-green);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            color: #aaa;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+            color: white;
+            padding: 12px;
+            border-radius: 5px;
+            font-family: var(--font-text);
+            transition: border 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
+        }
+
+        /* --- DASHBOARD DE VAGAS --- */
+        #dashboard-screen {
+            display: none;
+            min-height: 100vh;
+            padding: 40px 5%;
+            z-index: 10;
+            position: relative;
+        }
+
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .dash-title {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            color: var(--neon-green);
+        }
+
+        .user-greeting {
+            font-size: 1.2rem;
+            color: #ddd;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+
+        .controls input, .controls select {
+            background: var(--dark-gray);
+            border: 1px solid var(--neon-green);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-family: var(--font-text);
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .stats {
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: var(--neon-green);
+        }
+
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .job-card {
+            padding: 25px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(57, 255, 20, 0.2);
+        }
+
+        .job-category {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 0.75rem;
+            background: var(--neon-green);
+            color: black;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .job-title {
+            font-family: var(--font-title);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: white;
+            padding-right: 50px;
+        }
+
+        .job-company {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .job-location {
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .job-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.8rem;
+        }
+
+        .fav-btn {
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+            color: #555;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+        .fav-btn.active {
+            color: var(--neon-green);
+            text-shadow: 0 0 5px var(--neon-green);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #aaa;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--dark-gray);
+            margin-top: 50px;
+        }
+
+        footer strong {
+            color: var(--neon-green);
+        }
+
+        /* --- ANIMAÇÕES --- */
+        @keyframes fadeInDown {
+            0% { opacity: 0; transform: translateY(-30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--neon-green); }
+        }
+
+        @keyframes loadProgress {
+            0% { width: 0; }
+            100% { width: 100%; }
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full-width { grid-column: span 1; }
+            .logo-text { font-size: 2rem; }
+            .typewriter { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fundo de Partículas Tecnológicas -->
+    <div id="particles-js"></div>
+
+    <!-- 1. TELA DE INTRODUÇÃO -->
+    <div id="intro-screen">
+        <h1 class="logo-text">Alpha Core<br>Desenvolvimento</h1>
+        <div class="typewriter">O futuro é aqui.</div>
+        <div class="progress-container">
+            <div class="progress-bar" id="intro-progress"></div>
+        </div>
+        <button id="btn-iniciar" class="btn-neon" onclick="showQuestionnaire()">Iniciar Jornada <i class="fas fa-arrow-right"></i></button>
+    </div>
+
+    <!-- 2. TELA DO QUESTIONÁRIO -->
+    <div id="questionnaire-screen">
+        <div class="glass-panel form-container" data-aos="zoom-in">
+            <h2>Configuração de Perfil</h2>
+            <form id="candidate-form" onsubmit="saveProfile(event)">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Nome Completo</label>
+                        <input type="text" id="nome" required placeholder="Ex: Phablo Silva">
+                    </div>
+                    <div class="form-group">
+                        <label>Idade</label>
+                        <input type="number" id="idade" required placeholder="Ex: 28">
+                    </div>
+                    <div class="form-group">
+                        <label>Cidade Atual</label>
+                        <input type="text" id="cidade" required placeholder="Ex: Florianópolis">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Cargo Desejado</label>
+                        <input type="text" id="cargo" required placeholder="Ex: Auxiliar Administrativo, Atendente...">
+                    </div>
+                    <div class="form-group">
+                        <label>Escolaridade</label>
+                        <select id="escolaridade" required>
+                            <option value="">Selecione...</option>
+                            <option value="Fundamental">Ensino Fundamental</option>
+                            <option value="Médio">Ensino Médio</option>
+                            <option value="Técnico">Ensino Técnico</option>
+                            <option value="Superior Cursando">Ensino Superior Cursando</option>
+                            <option value="Superior Completo">Ensino Superior Completo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Telefone / WhatsApp</label>
+                        <input type="tel" id="telefone" required placeholder="(00) 00000-0000">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>E-mail</label>
+                        <input type="email" id="email" required placeholder="seuemail@exemplo.com">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Resumo de Experiência Profissional</label>
+                        <textarea id="experiencia" rows="3" placeholder="Conte-nos um pouco sobre suas experiências anteriores..."></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Objetivo Profissional</label>
+                        <textarea id="objetivo" rows="2" placeholder="Qual o seu principal objetivo na carreira?"></textarea>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <button type="submit" class="btn-neon">Ver Vagas Disponíveis <i class="fas fa-search"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. DASHBOARD DE VAGAS -->
+    <div id="dashboard-screen">
+        <div class="dash-header" data-aos="fade-down">
+            <div>
+                <h2 class="dash-title">Terminal de Vagas</h2>
+                <p class="user-greeting" id="greeting-msg">Bem-vindo, Operador.</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-neon btn-small" onclick="toggleFavorites()"><i class="fas fa-star"></i> Favoritos</button>
+                <button class="btn-neon btn-small" onclick="window.print()"><i class="fas fa-file-pdf"></i> Exportar Perfil</button>
+            </div>
+        </div>
+
+        <div class="glass-panel controls" data-aos="fade-up" data-aos-delay="100">
+            <input type="text" id="search-input" placeholder="Pesquisar por cargo ou empresa..." onkeyup="filterJobs()">
+            <select id="city-filter" onchange="filterJobs()">
+                <option value="">Todas as Localidades</option>
+                <option value="Florianópolis">Florianópolis / Rio Vermelho</option>
+                <option value="São José">São José</option>
+                <option value="São Bento do Sul">São Bento do Sul</option>
+            </select>
+            <select id="category-filter" onchange="filterJobs()">
+                <option value="">Todas as Categorias</option>
+                <option value="Atendimento/Comércio">Atendimento/Comércio</option>
+                <option value="Administrativo">Administrativo</option>
+                <option value="Serviços Gerais/Limpeza">Serviços Gerais/Limpeza</option>
+                <option value="Operacional/Indústria">Operacional/Indústria</option>
+                <option value="Tecnologia/Engenharia">Tecnologia/Engenharia</option>
+                <option value="Saúde">Saúde</option>
+            </select>
+            <button class="btn-neon btn-small" onclick="clearFilters()" style="flex: 0.5;"><i class="fas fa-times"></i> Limpar</button>
+        </div>
+
+        <p class="stats">Oportunidades mapeadas: <span id="job-count">0</span></p>
+
+        <div class="jobs-grid" id="jobs-container">
+            <!-- Vagas renderizadas via JS -->
+        </div>
+
+        <footer>
+            <p><strong id="footer-msg">Boa sorte na sua jornada profissional, Phablo!</strong></p>
+            <p>Alpha Core Desenvolvimento — O futuro é aqui. © 2026</p>
+        </footer>
+    </div>
+
+    <!-- Scripts CDN -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Lógica Principal -->
+    <script>
+        // Inicialização de Animações e Partículas
+        AOS.init({ duration: 800, once: true });
+        
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#39FF14" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5, "random": false },
+                "size": { "value": 3, "random": true },
+                "line_linked": { "enable": true, "distance": 150, "color": "#39FF14", "opacity": 0.4, "width": 1 },
+                "move": { "enable": true, "speed": 2, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": { "onhover": { "enable": true, "mode": "repulse" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
+                "modes": { "repulse": { "distance": 100, "duration": 0.4 }, "push": { "particles_nb": 4 } }
+            },
+            "retina_detect": true
+        });
+
+        // Banco de Dados de Vagas (Baseado no contexto fornecido)
+        const jobsDatabase = [
+            { id: 1, title: "Açougueiro, Atendente, Operador de Caixa", company: "Direto do Campo", location: "Rio Vermelho, Florianópolis", category: "Atendimento/Comércio", contactType: "whatsapp", contact: "4832288674" },
+            { id: 2, title: "Repositor, Operador de Caixa", company: "Fort Atacadista", location: "Rio Tavares, Florianópolis", category: "Atendimento/Comércio", contactType: "whatsapp", contact: "48999352350" },
+            { id: 3, title: "Auxiliar de Depósito", company: "Construcolor Tintas", location: "Rio Vermelho, Florianópolis", category: "Operacional/Indústria", contactType: "whatsapp", contact: "48991276767" },
+            { id: 4, title: "Vagas Diversas (Banco de Talentos)", company: "Onixjp", location: "São João do Rio Vermelho, Florianópolis", category: "Administrativo", contactType: "whatsapp", contact: "48984821231" },
+            { id: 5, title: "Coveiro, Motorista, Operador de Máquinas", company: "Prefeitura Municipal de Florianópolis", location: "Florianópolis", category: "Operacional/Indústria", contactType: "whatsapp", contact: "48991422736" },
+            { id: 6, title: "Auxiliar de Produção", company: "Francine Móveis", location: "São Bento do Sul", category: "Operacional/Indústria", contactType: "whatsapp", contact: "47999201290" },
+            { id: 7, title: "Chacareiro", company: "Empregador Rural", location: "Povoado Rio Vermelho, São Bento do Sul", category: "Serviços Gerais/Limpeza", contactType: "whatsapp", contact: "47997350506" },
+            { id: 8, title: "Empregada Doméstica", company: "Carlos C. (Particular)", location: "São João do Rio Vermelho, Florianópolis", category: "Serviços Gerais/Limpeza", contactType: "site", contact: "https://blog.famyle.com" },
+            { id: 9, title: "Atendente de Farmácia", company: "CLAMED Lojas", location: "São João do Rio Vermelho, Florianópolis", category: "Atendimento/Comércio", contactType: "site", contact: "https://bebee.com" },
+            { id: 10, title: "Engenheiro Civil Projetista", company: "RESOLUT ENGENHARIA", location: "São João do Rio Vermelho, Florianópolis", category: "Tecnologia/Engenharia", contactType: "site", contact: "https://solides.com.br" },
+            { id: 11, title: "Atendente de Cafeteria e Cozinheiro(a)", company: "BDR Talentos", location: "Rio Vermelho, Florianópolis", category: "Atendimento/Comércio", contactType: "site", contact: "https://bne.com.br" },
+            { id: 12, title: "Assistente Comercial", company: "Reveev", location: "São Bento do Sul", category: "Administrativo", contactType: "email", contact: "rh@reveev.com.br" },
+            { id: 13, title: "Auxiliar de Produção", company: "Plastiart (Reciclagem)", location: "São Bento do Sul", category: "Operacional/Indústria", contactType: "email", contact: "vagas@plastiart.com.br" },
+            { id: 14, title: "Representante Comercial", company: "Grupo OK", location: "Florianópolis", category: "Atendimento/Comércio", contactType: "site", contact: "https://empregos.recrutei.com.br" },
+            { id: 15, title: "Supervisor de Distribuição", company: "FADEL Transportes", location: "Florianópolis", category: "Administrativo", contactType: "site", contact: "https://empregos.recrutei.com.br" },
+            { id: 16, title: "Atendente de Loja de Shopping", company: "TK Seleção de Talentos", location: "Florianópolis", category: "Atendimento/Comércio", contactType: "site", contact: "https://empregos.recrutei.com.br" },
+            { id: 17, title: "Atendente e Aprendiz", company: "McDonald's", location: "Florianópolis", category: "Atendimento/Comércio", contactType: "site", contact: "https://employed.com.br" },
+            { id: 18, title: "Assistente de Loja / Produtos Financeiros", company: "Lojas Renner S.A.", location: "Florianópolis", category: "Atendimento/Comércio", contactType: "site", contact: "https://employed.com.br" },
+            { id: 19, title: "Gerente de Logística", company: "Santos e Unimade", location: "Rio Vermelho, Florianópolis", category: "Administrativo", contactType: "site", contact: "https://vagasparasc.com.br" },
+            { id: 20, title: "Assistente Comercial", company: "International", location: "Norte da Ilha, Florianópolis", category: "Administrativo", contactType: "site", contact: "https://solucionerh.com.br" },
+            { id: 21, title: "Coordenador de Vendas", company: "Instituto Mix", location: "Florianópolis", category: "Administrativo", contactType: "site", contact: "https://bne.com.br" },
+            { id: 22, title: "Estagiário", company: "EVO Estágios", location: "Florianópolis", category: "Administrativo", contactType: "site", contact: "https://bne.com.br" },
+            { id: 23, title: "Auxiliar de RH", company: "ATACADAO", location: "Florianópolis", category: "Administrativo", contactType: "site", contact: "https://infojobs.com.br" },
+            { id: 24, title: "Estágio em Pedagogia", company: "Colégio Salvatoriano Fátima", location: "Florianópolis", category: "Educação", contactType: "site", contact: "https://infojobs.com.br" },
+            { id: 25, title: "Médico e Recepcionista de Consultório", company: "Renata Alberton", location: "Ingleses/Rio Vermelho, Florianópolis", category: "Saúde", contactType: "site", contact: "https://trabalhabrasil.com.br" },
+            { id: 26, title: "Motorista de Caminhão e Ajudante", company: "Quevedo Materiais de Construção", location: "Ingleses/Rio Vermelho, Florianópolis", category: "Operacional/Indústria", contactType: "site", contact: "https://trabalhabrasil.com.br" },
+            { id: 27, title: "Camareira e Barman", company: "Rhu", location: "Rio Vermelho, Florianópolis", category: "Serviços Gerais/Limpeza", contactType: "site", contact: "https://trabalhabrasil.com.br" },
+            { id: 28, title: "Auxiliar Administrativo (Exclusiva PCD)", company: "Brasil TecPar", location: "Florianópolis", category: "Administrativo", contactType: "site", contact: "https://employed.com.br" }
+        ];
+
+        let candidateProfile = {};
+        let showingFavoritesOnly = false;
+
+        // Intro Logic
+        setTimeout(() => {
+            const btn = document.getElementById('btn-iniciar');
+            btn.style.opacity = '1';
+            btn.style.pointerEvents = 'auto';
+        }, 4000);
+
+        function showQuestionnaire() {
+            document.getElementById('intro-screen').style.display = 'none';
+            document.getElementById('questionnaire-screen').style.display = 'flex';
+        }
+
+        // Form Submit Logic
+        function saveProfile(e) {
+            e.preventDefault();
+            candidateProfile = {
+                nome: document.getElementById('nome').value,
+                idade: document.getElementById('idade').value,
+                cidade: document.getElementById('cidade').value,
+                cargo: document.getElementById('cargo').value,
+                escolaridade: document.getElementById('escolaridade').value,
+                telefone: document.getElementById('telefone').value,
+                email: document.getElementById('email').value,
+                experiencia: document.getElementById('experiencia').value,
+                objetivo: document.getElementById('objetivo').value
+            };
+            
+            localStorage.setItem('alphaCoreProfile', JSON.stringify(candidateProfile));
+            
+            alert(`Boa sorte, ${candidateProfile.nome}! Agora vamos encontrar a melhor oportunidade para você.`);
+            
+            document.getElementById('questionnaire-screen').style.display = 'none';
+            document.getElementById('dashboard-screen').style.display = 'block';
+            
+            // Personalize Dashboard
+            const firstName = candidateProfile.nome.split(' ');
+            document.getElementById('greeting-msg').innerText = `Bem-vindo, ${firstName}. Análise de mercado ativada.`;
+            document.getElementById('footer-msg').innerText = `Boa sorte na sua jornada profissional, ${firstName}!`;
+            
+            renderJobs();
+        }
+
+        // Render Jobs
+        function renderJobs() {
+            const container = document.getElementById('jobs-container');
+            const search = document.getElementById('search-input').value.toLowerCase();
+            const city = document.getElementById('city-filter').value.toLowerCase();
+            const cat = document.getElementById('category-filter').value;
+            
+            let favs = JSON.parse(localStorage.getItem('alphaCoreFavs')) || [];
+
+            container.innerHTML = '';
+            let count = 0;
+
+            jobsDatabase.forEach((job, index) => {
+                // Filters
+                const matchSearch = job.title.toLowerCase().includes(search) || job.company.toLowerCase().includes(search);
+                const matchCity = city === '' || job.location.toLowerCase().includes(city);
+                const matchCat = cat === '' || job.category === cat;
+                const isFav = favs.includes(job.id);
+                const matchFav = !showingFavoritesOnly || isFav;
+
+                if(matchSearch && matchCity && matchCat && matchFav) {
+                    count++;
+                    const card = document.createElement('div');
+                    card.className = 'glass-panel job-card';
+                    card.setAttribute('data-aos', 'fade-up');
+                    card.setAttribute('data-aos-delay', (index % 10) * 50);
+
+                    // Contact Button Generation
+                    let contactBtnHTML = '';
+                    if (job.contactType === 'whatsapp') {
+                        const wppNum = job.contact.replace(/\D/g, '');
+                        const msg = encodeURIComponent(`Olá! Meu nome é ${candidateProfile.nome}. Vi a vaga de ${job.title} na empresa ${job.company} através da plataforma Alpha Core Desenvolvimento e tenho grande interesse na oportunidade. Gostaria de me candidatar e enviar meu currículo. Muito obrigado!`);
+                        contactBtnHTML = `<a href="https://wa.me/55${wppNum}?text=${msg}" target="_blank" class="btn-neon btn-small"><i class="fab fa-whatsapp"></i> WhatsApp</a>`;
+                    } else if (job.contactType === 'email') {
+                        contactBtnHTML = `<button onclick="copyToClipboard('${job.contact}')" class="btn-neon btn-small"><i class="fas fa-envelope"></i> Copiar E-mail</button>`;
+                    } else {
+                        contactBtnHTML = `<a href="${job.contact}" target="_blank" class="btn-neon btn-small"><i class="fas fa-globe"></i> Acessar Site</a>`;
+                    }
+
+                    const favClass = isFav ? 'active' : '';
+
+                    card.innerHTML = `
+                        <div class="job-category">${job.category}</div>
+                        <h3 class="job-title">${job.title}</h3>
+                        <div class="job-company"><i class="fas fa-building"></i> ${job.company}</div>
+                        <div class="job-location"><i class="fas fa-map-marker-alt"></i> ${job.location}</div>
+                        <div class="job-actions">
+                            ${contactBtnHTML}
+                        </div>
+                        <i class="fas fa-heart fav-btn ${favClass}" onclick="toggleFav(${job.id})" title="Favoritar"></i>
+                    `;
+                    container.appendChild(card);
+                }
+            });
+
+            document.getElementById('job-count').innerText = count;
+
+            if(count === 0) {
+                container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #aaa;">Nenhuma vaga encontrada com estes filtros.</p>';
+            }
+        }
+
+        // Filtering Trigger
+        function filterJobs() {
+            renderJobs();
+        }
+
+        // Clear Filters
+        function clearFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('city-filter').value = '';
+            document.getElementById('category-filter').value = '';
+            showingFavoritesOnly = false;
+            renderJobs();
+        }
+
+        // Toggle Single Favorite
+        function toggleFav(id) {
+            let favs = JSON.parse(localStorage.getItem('alphaCoreFavs')) || [];
+            if(favs.includes(id)) {
+                favs = favs.filter(f => f !== id);
+            } else {
+                favs.push(id);
+            }
+            localStorage.setItem('alphaCoreFavs', JSON.stringify(favs));
+            renderJobs(); // re-render to update heart icon
+        }
+
+        // View only favorites
+        function toggleFavorites() {
+            showingFavoritesOnly = !showingFavoritesOnly;
+            renderJobs();
+        }
+
+        // Copy Helper
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('E-mail copiado com sucesso! Envie seu currículo diretamente.');
+            });
+        }
+
+        // Check if user already exists on load
+        window.onload = () => {
+            const saved = localStorage.getItem('alphaCoreProfile');
+            if(saved) {
+                candidateProfile = JSON.parse(saved);
+                document.getElementById('nome').value = candidateProfile.nome;
+                document.getElementById('idade').value = candidateProfile.idade;
+                document.getElementById('cidade').value = candidateProfile.cidade;
+                document.getElementById('cargo').value = candidateProfile.cargo;
+                document.getElementById('escolaridade').value = candidateProfile.escolaridade;
+                document.getElementById('telefone').value = candidateProfile.telefone;
+                document.getElementById('email').value = candidateProfile.email;
+                if(candidateProfile.experiencia) document.getElementById('experiencia').value = candidateProfile.experiencia;
+                if(candidateProfile.objetivo) document.getElementById('objetivo').value = candidateProfile.objetivo;
+            }
+        };
+    </script>
+</body>
+</html>
